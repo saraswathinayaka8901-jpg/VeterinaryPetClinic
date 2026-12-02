@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Records | Veterinary Pet Clinic</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #243047;
+            margin: 0;
+        }
+
+        header {
+            background: #146c60;
+            color: white;
+            padding: 25px 40px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            border: 1px solid #ccd5df;
+            border-radius: 8px;
+        }
+
+        button, .btn {
+            background: #146c60;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn:hover, button:hover {
+            background: #0d5148;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e8edf2;
+        }
+
+        th {
+            background: #e9f5f2;
+            color: #146c60;
+        }
+
+        .empty {
+            text-align: center;
+            color: #758195;
+            padding: 30px;
+        }
+
+        .back {
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🐾 Veterinary Pet Clinic</h1>
+    <p>Pet Records Management</p>
+</header>
+
+<div class="container">
+
+    <a href="/" class="btn back">← Back to Dashboard</a>
+
+    <div class="section">
+
+        <h2>Registered Pets</h2>
+
+        <form method="GET">
+            <input
+                type="text"
+                name="q"
+                placeholder="Search pet, owner or species..."
+                value="{{ search_query }}"
+            >
+            <button type="submit">Search</button>
+            <a href="/pets/" class="btn">Clear</a>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Pet Name</th>
+                    <th>Owner</th>
+                    <th>Species</th>
+                    <th>Breed</th>
+                    <th>Date of Birth</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for pet in pets %}
+                <tr>
+                    <td>{{ pet.pet_name }}</td>
+                    <td>{{ pet.owner.name }}</td>
+                    <td>{{ pet.species }}</td>
+                    <td>{{ pet.breed|default:"-" }}</td>
+                    <td>{{ pet.date_of_birth|default:"-" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="empty">
+                        No pets found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+</body>
+</html>
